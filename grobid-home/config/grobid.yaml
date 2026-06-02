@@ -79,7 +79,7 @@ grobid:
     # DeLFT global parameters
     # delft installation path if Deep Learning architectures are used to implement one of the sequence labeling model, 
     # embeddings are usually compiled as lmdb under delft/data (this parameter is ignored if only featured-engineered CRF are used)
-    install: "../delft"
+    install: "/home/rishabhs/Documents/repos/delft"
     pythonVirtualEnv:
 
   wapiti:
@@ -96,7 +96,7 @@ grobid:
     - name: "segmentation"
       # at this time, must always be CRF wapiti, the input sequence size is too large for a Deep Learning implementation
       engine: "wapiti"
-      #engine: "delft"
+      # engine: "delft"
       wapiti:
         # wapiti training parameters, they will be used at training time only
         epsilon: 0.0000001
@@ -150,7 +150,7 @@ grobid:
 
     - name: "header"
       engine: "wapiti"
-      #engine: "delft"
+      # engine: "delft"
       wapiti:
         # wapiti training parameters, they will be used at training time only  
         epsilon: 0.000001
@@ -205,9 +205,9 @@ grobid:
         window: 30
         nbMaxIterations: 1500
 
-    - name: "reference-segmenter"
-      engine: "wapiti"
-      #engine: "delft"
+    - name: "reference-segmenter" # this can be delft, but wapiti is more efficient for this task
+      # engine: "wapiti"
+      engine: "delft"
       wapiti:
         # wapiti training parameters, they will be used at training time only
         epsilon: 0.00001
@@ -225,16 +225,16 @@ grobid:
           max_sequence_length: 3000
           batch_size: 10
 
-    - name: "name-header"
-      engine: "wapiti"
-      #engine: "delft"
+    - name: "name-header" # this can be delft
+      # engine: "wapiti"
+      engine: "delft"
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
 
-    - name: "name-citation"
+    - name: "name-citation" 
       engine: "wapiti"
-      #engine: "delft"
+      # engine: "delft"
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
@@ -268,16 +268,16 @@ grobid:
         # deep learning parameters
         architecture: "BidLSTM_CRF"
 
-    - name: "affiliation-address"
-      engine: "wapiti"
-      #engine: "delft"
+    - name: "affiliation-address" # this can be delft
+      # engine: "wapiti"
+      engine: "delft"
       delft:
         # deep learning parameters
         architecture: "BidLSTM_CRF_FEATURES"
 
-    - name: "citation"
-      engine: "wapiti"
-      #engine: "delft"
+    - name: "citation" #this can be delft
+      # engine: "wapiti"
+      engine: "delft"
       wapiti:
         # wapiti training parameters, they will be used at training time only
         epsilon: 0.00001
@@ -318,9 +318,9 @@ grobid:
           max_sequence_length: 1000
           batch_size: 40
 
-    - name: "funding-acknowledgement"
-      engine: "wapiti"
-      #engine: "delft"
+    - name: "funding-acknowledgement" # this can be delft
+      # engine: "wapiti"
+      engine: "delft"
       wapiti:
         # wapiti training parameters, they will be used at training time only
         epsilon: 0.00001
