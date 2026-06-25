@@ -4,6 +4,8 @@ import static org.grobid.core.GrobidModels.Flavor.BLANK;
 
 import java.io.File;
 import java.io.InputStream;
+import java.security.DigestInputStream;
+import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +18,7 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.Response.Status;
 import jakarta.ws.rs.core.UriInfo;
 import org.glassfish.jersey.media.multipart.FormDataBodyPart;
 import org.glassfish.jersey.media.multipart.FormDataParam;
@@ -29,7 +32,10 @@ import org.grobid.core.engines.tagging.TaggerFactory;
 import org.grobid.core.factory.AbstractEngineFactory;
 import org.grobid.core.factory.GrobidPoolingFactory;
 import org.grobid.core.utilities.GrobidProperties;
+import org.grobid.core.utilities.IOUtilities;
+import org.grobid.core.utilities.Utilities;
 import org.grobid.service.data.ServiceInfo;
+import org.grobid.service.exceptions.GrobidServiceException;
 import org.grobid.service.process.GrobidRestProcessFiles;
 import org.grobid.service.process.GrobidRestProcessGeneric;
 import org.grobid.service.process.GrobidRestProcessString;
@@ -263,6 +269,27 @@ public class GrobidRestService implements GrobidPaths {
                 includeRawCopyrights,
                 startPage,
                 endPage);
+    }
+
+    @Path(PATH_RAW_TEXT)
+    @POST
+    @Consumes(MediaType.MULTIPART_FORM_DATA)
+    @Produces(MediaType.APPLICATION_JSON)
+    public String processRawText(@FormDataParam(INPUT) InputStream pdfFile) throws Exception {
+        File originFile = null;
+        MessageDigest md = MessageDigest.getInstance("MD5");
+        DigestInputStream dis = new DigestInputStream(pdfFile, md);
+
+        originFile = IOUtilities.writeInputFile(dis);
+        if (originFile == null) {
+            LOGGER.error("The input file cannot be written.");
+            throw new GrobidServiceException(
+                    "The input file cannot be written.", Status.INTERNAL_SERVER_ERROR);
+        }
+        String rawText = Utilities.getRawText(originFile);
+        IOUtilities.removeTempFile(originFile);
+        return rawText;
+
     }
 
     @Path(PATH_FULL_TEXT)

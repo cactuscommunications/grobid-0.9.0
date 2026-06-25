@@ -46,6 +46,11 @@ public interface GrobidPaths {
     String PATH_FULL_TEXT = "processFulltextDocument";
 
     /**
+     * path extension for processing raw text of documents.
+     */
+    String PATH_RAW_TEXT = "processRawText";
+
+    /**
      * path extension for processing full text of documents together with image extraction.
      */
     String PATH_FULL_TEXT_ASSET = "processFulltextAssetDocument";
